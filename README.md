@@ -33,3 +33,16 @@ See `docs/MEASUREMENT_CONTRACT.md` and `docs/NEGATIVE_CONTROL_PROTOCOL.md`.
 The first preregistered negative-control run produced a partial/null result. Pressure was correctly absent in every condition, but the provisional Control and Chaos observables did not recover their synthetic mechanisms across both policy families. In particular, iid-uniform neutral play is already maximally entropic, demonstrating that marginal entropy is not a valid standalone Chaos detector in repeated RPS.
 
 See `docs/FROZEN_RESULT_v0.1.0.md` and `validation/negative-control.json`.
+
+## Cross-game architecture export
+
+Repeated RPS now includes a frozen architecture-level export for the shared PCC cross-game falsification. Pressure remains structurally absent and serves as a negative control. The default run finds that `Control x context` improves leave-one-agent-out standardized prediction error by **6.56%**, while `Chaos x context` improves it by **11.14%** and `Pressure x context` is exactly inert.
+
+Run:
+
+```bash
+python -m pcc_rps.cli control-architecture-export \
+  --output validation/control-architecture-export.json
+```
+
+See `docs/CONTROL_ARCHITECTURE_PROTOCOL.md` and `validation/CONTROL_ARCHITECTURE.md`.
